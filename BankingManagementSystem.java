@@ -6,7 +6,7 @@ class Account implements Serializable {
     String accNo, name, pin;
     double balance;
     ArrayList<String> history = new ArrayList<>();
-
+    
     Account(String accNo, String name, String pin, double bal) {
         this.accNo = accNo;
         this.name = name;
