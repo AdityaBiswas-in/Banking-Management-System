@@ -50,13 +50,15 @@ public class BankingManagementSystem {
 
         while (true) {
             System.out.println("\n===== BANKING MANAGEMENT SYSTEM =====");
-            System.out.println("1. User Login\n2. Admin Login\n3. Exit");
+            System.out.println("1. User Login\n2. Admin Login\n3. Register (New Account)\n4. Exit");
+            System.out.println("\n[Demo Admin -> Username: admin | Password: admin123]");
             System.out.print("Choice: ");
             int ch = readInt();
 
             if (ch == 1) userLogin();
             else if (ch == 2) adminLogin();
-            else if (ch == 3) { save(); System.out.println("Thank You! Program Closed."); break; }
+            else if (ch == 3) createAccount();
+            else if (ch == 4) { save(); System.out.println("Thank You! Program Closed."); break; }
             else System.out.println("Invalid!");
         }
     }
@@ -72,25 +74,29 @@ public class BankingManagementSystem {
 
         while (true) {
             System.out.println("\n--- USER MENU ---");
-            System.out.println("1.Create Account  2.Deposit  3.Withdraw  4.Transfer");
-            System.out.println("5.Check Balance   6.Mini Statement  7.Change PIN  8.Logout");
+            System.out.println("1. Deposit");
+            System.out.println("2. Withdraw");
+            System.out.println("3. Transfer");
+            System.out.println("4. Check Balance");
+            System.out.println("5. Mini Statement");
+            System.out.println("6. Change PIN");
+            System.out.println("7. Logout");
             System.out.print("Choice: ");
             int ch = readInt();
 
             try {
-                if (ch == 1) createAccount();
-                else if (ch == 2) {
+                if (ch == 1) {
                     System.out.print("Amount: "); double amt = readDouble();
                     a.balance += amt; a.history.add("Deposit: Rs." + amt);
                     save(); System.out.println("Deposited! Balance: Rs." + a.balance);
                 }
-                else if (ch == 3) {
+                else if (ch == 2) {
                     System.out.print("Amount: "); double amt = readDouble();
                     if (amt > a.balance) { System.out.println("Insufficient balance!"); }
                     else { a.balance -= amt; a.history.add("Withdraw: Rs." + amt); save();
                            System.out.println("Withdrawn! Balance: Rs." + a.balance); }
                 }
-                else if (ch == 4) {
+                else if (ch == 3) {
                     System.out.print("To Account No: "); String to = sc.nextLine();
                     Account b = accounts.get(to);
                     if (b == null) { System.out.println("Account not found!"); }
@@ -101,20 +107,20 @@ public class BankingManagementSystem {
                                   b.history.add("Received Rs." + amt + " from " + a.accNo);
                                   save(); System.out.println("Transferred!"); } }
                 }
-                else if (ch == 5) System.out.println("Balance: Rs." + a.balance);
-                else if (ch == 6) {
+                else if (ch == 4) System.out.println("Balance: Rs." + a.balance);
+                else if (ch == 5) {
                     System.out.println("--- Mini Statement ---");
                     int start = Math.max(0, a.history.size() - 10);
                     for (int i = start; i < a.history.size(); i++)
                         System.out.println("  " + a.history.get(i));
                 }
-                else if (ch == 7) {
+                else if (ch == 6) {
                     System.out.print("Old PIN: "); String old = sc.nextLine();
                     if (!old.equals(a.pin)) System.out.println("Wrong PIN!");
                     else { System.out.print("New PIN: "); a.pin = sc.nextLine(); save();
                            System.out.println("PIN changed!"); }
                 }
-                else if (ch == 8) { System.out.println("Logged out."); break; }
+                else if (ch == 7) { System.out.println("Logged out."); break; }
             } catch (Exception e) { System.out.println("Error: " + e.getMessage()); }
         }
     }
