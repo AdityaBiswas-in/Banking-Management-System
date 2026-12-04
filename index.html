@@ -1,0 +1,1757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meridian Commercial Bank — Online Banking Portal</title>
+  <style>
+    :root {
+      --bg-canvas: #f3f1ec;
+      --surface: #ffffff;
+      --surface-subtle: #faf9f6;
+      --border: #dcd7cc;
+      --border-strong: #c8c1b4;
+      --text-primary: #141c24;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --navy: #0c2340;
+      --navy-dark: #071629;
+      --navy-tint: #eef2f6;
+      --brass: #9b7b3e;
+      --brass-light: #f6f1e6;
+      --emerald: #0f5c43;
+      --emerald-bg: #eef7f3;
+      --emerald-border: #b8dfd0;
+      --crimson: #991b1b;
+      --crimson-bg: #fdf2f2;
+      --crimson-border: #f2c6c6;
+      --shadow-card: 0 1px 3px rgba(12, 35, 64, 0.06);
+      --radius: 6px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text-primary);
+      background: linear-gradient(180deg, #edeae2 0%, #f4f2ed 260px, #f3f1ec 100%);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Top Institutional Header */
+    .topbar {
+      background-color: var(--navy);
+      color: #ffffff;
+      border-bottom: 3px solid var(--brass);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .brand-emblem {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #ffffff;
+    }
+
+    .brand-subtitle {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #d6c59f;
+      margin-top: 1px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .session-label {
+      font-size: 0.84rem;
+      color: #e2e8f0;
+      padding-right: 0.85rem;
+      border-right: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1120px;
+      width: 100%;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+      flex: 1;
+    }
+
+    /* Alerts */
+    .alert {
+      padding: 0.8rem 1rem;
+      border-radius: var(--radius);
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 1.25rem;
+      border: 1px solid transparent;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .alert-success {
+      background: var(--emerald-bg);
+      color: var(--emerald);
+      border-color: var(--emerald-border);
+    }
+
+    .alert-error {
+      background: var(--crimson-bg);
+      color: var(--crimson);
+      border-color: var(--crimson-border);
+    }
+
+    .alert-close {
+      background: none;
+      border: none;
+      font-size: 1.2rem;
+      line-height: 1;
+      cursor: pointer;
+      color: inherit;
+      opacity: 0.75;
+    }
+
+    .alert-close:hover {
+      opacity: 1;
+    }
+
+    /* Split-Panel Auth Layout */
+    .auth-split {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .auth-aside {
+      background-color: var(--navy);
+      color: #ffffff;
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid var(--border);
+      position: relative;
+    }
+
+    .auth-aside-kicker {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #d6c59f;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .auth-aside h2 {
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 1rem;
+      color: #ffffff;
+    }
+
+    .auth-aside-lead {
+      font-size: 0.94rem;
+      color: #cbd5e1;
+      margin-bottom: 2rem;
+      max-width: 40ch;
+    }
+
+    .aside-features {
+      list-style: none;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .aside-features li {
+      padding: 0.9rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .aside-features strong {
+      font-size: 0.9rem;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .aside-features span {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+
+    .aside-footer-note {
+      margin-top: 2rem;
+      font-size: 0.78rem;
+      color: #94a3b8;
+    }
+
+    .auth-main {
+      padding: 2.25rem;
+      background: var(--surface);
+    }
+
+    /* Auth Tabs */
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.75rem;
+      gap: 0.25rem;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 0.7rem 0.5rem;
+      border: none;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .tab-btn.active {
+      color: var(--navy);
+      border-bottom-color: var(--navy);
+    }
+
+    /* Forms & Inputs */
+    .form-title {
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .form-subtitle {
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.35rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.05rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.35rem;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="number"] {
+      width: 100%;
+      padding: 0.62rem 0.8rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      font-size: 0.94rem;
+      color: var(--text-primary);
+      background: var(--surface);
+      transition: border-color 0.12s ease;
+    }
+
+    input:focus {
+      outline: 2px solid rgba(12, 35, 64, 0.14);
+      outline-offset: 0;
+      border-color: var(--navy);
+    }
+
+    .hint {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      margin-top: 0.3rem;
+    }
+
+    .setup-notice {
+      background: var(--brass-light);
+      border: 1px solid #dfd2b5;
+      color: #5c461d;
+      padding: 0.75rem 0.9rem;
+      border-radius: 4px;
+      font-size: 0.84rem;
+      margin-bottom: 1.15rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.65rem 1.15rem;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--navy-dark);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-subtle);
+    }
+
+    .btn-danger {
+      background: var(--crimson);
+      color: #ffffff;
+    }
+
+    .btn-danger:hover {
+      background: #7f1d1d;
+    }
+
+    .btn-sm {
+      padding: 0.35rem 0.75rem;
+      font-size: 0.8rem;
+    }
+
+    .btn-header-logout {
+      background: transparent;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 0.38rem 0.85rem;
+      font-size: 0.83rem;
+    }
+
+    .btn-header-logout:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* Cards & Dashboards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-card);
+      padding: 1.5rem;
+    }
+
+    .account-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-card);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    .account-banner h2 {
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: 1.35rem;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .account-meta {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .balance-box {
+      background: var(--navy-tint);
+      border: 1px solid #d1dbe6;
+      border-radius: 4px;
+      padding: 0.85rem 1.25rem;
+      text-align: right;
+      min-width: 210px;
+    }
+
+    .balance-box .label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .balance-box .amount {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-top: 0.15rem;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .nav-menu {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .nav-item {
+      width: 100%;
+      text-align: left;
+      padding: 0.78rem 1rem;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      border-left: 3px solid transparent;
+      background: var(--surface);
+      color: var(--text-primary);
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.12s ease, border-left-color 0.12s ease;
+    }
+
+    .nav-item:last-child {
+      border-bottom: none;
+    }
+
+    .nav-item:hover {
+      background: var(--surface-subtle);
+    }
+
+    .nav-item.active {
+      background: var(--navy-tint);
+      border-left-color: var(--navy);
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .nav-item.nav-danger {
+      color: var(--crimson);
+    }
+
+    /* Summary Stat Cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--brass);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .stat-card .stat-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .stat-card .stat-value {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 0.78rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--surface-subtle);
+      font-weight: 600;
+      color: var(--text-secondary);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: var(--surface-subtle);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Mini Statement */
+    .tx-list {
+      list-style: none;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .tx-item {
+      padding: 0.78rem 1rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    .tx-item:last-child {
+      border-bottom: none;
+    }
+
+    .tx-index {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface-subtle);
+      padding: 0.15rem 0.5rem;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+    }
+
+    /* Search */
+    .search-row {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .search-row input {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .search-result-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1rem;
+      margin-top: 1rem;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 22, 41, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 1000;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--crimson);
+      border-radius: var(--radius);
+      max-width: 420px;
+      width: 100%;
+      padding: 1.5rem;
+      box-shadow: 0 8px 16px rgba(7, 22, 41, 0.16);
+    }
+
+    .modal-card h3 {
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .modal-card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.25rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.6rem;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 1rem 1.5rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 860px) {
+      .auth-split {
+        grid-template-columns: 1fr;
+      }
+
+      .auth-aside {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 1.75rem;
+      }
+
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-menu {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+
+      .nav-item {
+        width: auto;
+        flex: 1 1 auto;
+        text-align: center;
+        border-bottom: 1px solid var(--border);
+        border-left: none;
+        border-bottom-width: 2px;
+      }
+
+      .nav-item.active {
+        border-left-color: transparent;
+        border-bottom-color: var(--navy);
+      }
+
+      .balance-box {
+        width: 100%;
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <svg class="brand-emblem" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="37" height="37" rx="3" stroke="#C5A45F" stroke-width="1.5"/>
+          <path d="M20 7L9 13.5H31L20 7Z" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M12 17V27M17.3 17V27M22.7 17V27M28 17V27" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M9 30.5H31" stroke="#C5A45F" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <div class="brand-title">Meridian Commercial Bank</div>
+          <div class="brand-subtitle">Banking Management System</div>
+        </div>
+      </div>
+
+      <div id="topbar-actions" class="topbar-actions hidden">
+        <span id="session-badge" class="session-label"></span>
+        <button id="topbar-logout-btn" type="button" class="btn btn-header-logout">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="global-alert" class="alert hidden" role="alert">
+      <span id="global-alert-text"></span>
+      <button id="global-alert-close" type="button" class="alert-close" aria-label="Close alert">&times;</button>
+    </div>
+
+    <!-- AUTH SCREEN -->
+    <section id="auth-screen" class="auth-split">
+      <aside class="auth-aside">
+        <div>
+          <div class="auth-aside-kicker">Online Banking Portal</div>
+          <h2>Trusted personal &amp; institutional account management.</h2>
+          <p class="auth-aside-lead">
+            Open a new savings account, manage deposits and withdrawals, execute intra-bank transfers, and review statements from one unified ledger.
+          </p>
+
+          <ul class="aside-features">
+            <li>
+              <strong>Instant Account Opening</strong>
+              <span>New customer accounts are assigned a sequential account number starting from 1001.</span>
+            </li>
+            <li>
+              <strong>Protected PIN Access</strong>
+              <span>Every customer account is secured with a 4-digit personal identification number.</span>
+            </li>
+            <li>
+              <strong>Real-Time Ledger &amp; Statements</strong>
+              <span>Balances and your last 10 transactions update immediately after every operation.</span>
+            </li>
+          </ul>
+        </div>
+        <div class="aside-footer-note">
+          Member Deposit Protection &bull; Encrypted Local Session Storage
+        </div>
+      </aside>
+
+      <div class="auth-main">
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-auth-tab="user-login">User Login</button>
+          <button type="button" class="tab-btn" data-auth-tab="admin-login">Admin Login</button>
+          <button type="button" class="tab-btn" data-auth-tab="register">Register</button>
+        </div>
+
+        <!-- User Login Form -->
+        <form id="user-login-form" class="auth-panel">
+          <h2 class="form-title">Customer Sign In</h2>
+          <p class="form-subtitle">Enter your registered Account Number and 4-digit PIN.</p>
+
+          <div class="form-group">
+            <label for="login-acc-no">Account Number</label>
+            <input id="login-acc-no" type="text" placeholder="Enter account number" required autocomplete="off" />
+          </div>
+
+          <div class="form-group">
+            <label for="login-pin">4-Digit PIN</label>
+            <input id="login-pin" type="password" inputmode="numeric" maxlength="4" placeholder="Enter 4-digit PIN" required />
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Sign In to Account</button>
+        </form>
+
+        <!-- Admin Login / First-Time Initialization Panel -->
+        <div id="admin-login-panel" class="auth-panel hidden">
+          <!-- Shown only when no admin exists in localStorage yet -->
+          <form id="admin-init-form" class="hidden">
+            <h2 class="form-title">Initialize Administrator</h2>
+            <p class="form-subtitle">Configure the single bank administrator account for this portal.</p>
+
+            <div class="setup-notice">
+              No administrator account has been configured yet. Create the administrator credentials below; once saved, only standard sign-in will be available.
+            </div>
+
+            <div class="form-group">
+              <label for="admin-init-username">Administrator Username</label>
+              <input id="admin-init-username" type="text" placeholder="Choose administrator username" required autocomplete="off" />
+            </div>
+
+            <div class="form-group">
+              <label for="admin-init-password">Administrator Password</label>
+              <input id="admin-init-password" type="password" placeholder="Choose password" required />
+            </div>
+
+            <div class="form-group">
+              <label for="admin-init-confirm">Confirm Password</label>
+              <input id="admin-init-confirm" type="password" placeholder="Re-enter password" required />
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Save Administrator &amp; Sign In</button>
+          </form>
+
+          <!-- Standard Admin Sign In -->
+          <form id="admin-login-form" class="hidden">
+            <h2 class="form-title">Administrator Sign In</h2>
+            <p class="form-subtitle">Access bank-wide customer directory, search, and treasury totals.</p>
+
+            <div class="form-group">
+              <label for="admin-username">Username</label>
+              <input id="admin-username" type="text" placeholder="Enter administrator username" required autocomplete="off" />
+            </div>
+
+            <div class="form-group">
+              <label for="admin-password">Password</label>
+              <input id="admin-password" type="password" placeholder="Enter password" required />
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Sign In as Administrator</button>
+          </form>
+        </div>
+
+        <!-- User Registration Form (User Registration Only) -->
+        <form id="register-form" class="auth-panel hidden">
+          <h2 class="form-title">Open Customer Account</h2>
+          <p class="form-subtitle">Register a new customer savings account.</p>
+
+          <div class="form-group">
+            <label for="reg-name">Full Name</label>
+            <input id="reg-name" type="text" placeholder="Enter full legal name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="reg-pin">Set 4-Digit PIN</label>
+            <input id="reg-pin" type="password" inputmode="numeric" maxlength="4" placeholder="Enter 4-digit PIN" required />
+            <div class="hint">Must be exactly 4 numeric digits (0&ndash;9).</div>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-deposit">Initial Deposit (Rs.)</label>
+            <input id="reg-deposit" type="number" step="0.01" min="500" placeholder="Minimum 500" required />
+            <div class="hint">Minimum opening deposit is Rs. 500.00.</div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Open Account</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- USER DASHBOARD -->
+    <section id="user-dashboard" class="hidden">
+      <div class="account-banner">
+        <div>
+          <h2 id="user-welcome-name">Welcome</h2>
+          <div class="account-meta">Account Number: <strong id="user-welcome-acc" class="tabular"></strong></div>
+        </div>
+        <div class="balance-box">
+          <div class="label">Available Balance</div>
+          <div id="user-welcome-balance" class="amount tabular">Rs. 0.00</div>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <nav class="nav-menu" aria-label="User Operations">
+          <button type="button" class="nav-item active" data-user-panel="deposit">1. Deposit Money</button>
+          <button type="button" class="nav-item" data-user-panel="withdraw">2. Withdraw Money</button>
+          <button type="button" class="nav-item" data-user-panel="transfer">3. Transfer Money</button>
+          <button type="button" class="nav-item" data-user-panel="balance">4. Check Balance</button>
+          <button type="button" class="nav-item" data-user-panel="statement">5. Mini Statement</button>
+          <button type="button" class="nav-item" data-user-panel="changepin">6. Change PIN</button>
+          <button type="button" id="user-menu-logout" class="nav-item nav-danger">7. Logout</button>
+        </nav>
+
+        <div class="card">
+          <!-- Deposit -->
+          <form id="deposit-form" class="user-panel">
+            <h3 class="form-title">Deposit Money</h3>
+            <p class="form-subtitle">Credit funds to your account immediately.</p>
+            <div class="form-group">
+              <label for="deposit-amount">Amount (Rs.)</label>
+              <input id="deposit-amount" type="number" step="0.01" min="0.01" placeholder="Enter deposit amount" required />
+            </div>
+            <button type="submit" class="btn btn-primary">Confirm Deposit</button>
+          </form>
+
+          <!-- Withdraw -->
+          <form id="withdraw-form" class="user-panel hidden">
+            <h3 class="form-title">Withdraw Money</h3>
+            <p class="form-subtitle">Debit funds from your available balance.</p>
+            <div class="form-group">
+              <label for="withdraw-amount">Amount (Rs.)</label>
+              <input id="withdraw-amount" type="number" step="0.01" min="0.01" placeholder="Enter withdrawal amount" required />
+            </div>
+            <button type="submit" class="btn btn-primary">Confirm Withdrawal</button>
+          </form>
+
+          <!-- Transfer -->
+          <form id="transfer-form" class="user-panel hidden">
+            <h3 class="form-title">Transfer Money</h3>
+            <p class="form-subtitle">Transfer funds to another registered customer account.</p>
+            <div class="form-group">
+              <label for="transfer-to">Recipient Account Number</label>
+              <input id="transfer-to" type="text" placeholder="Enter recipient account number" required autocomplete="off" />
+            </div>
+            <div class="form-group">
+              <label for="transfer-amount">Amount (Rs.)</label>
+              <input id="transfer-amount" type="number" step="0.01" min="0.01" placeholder="Enter transfer amount" required />
+            </div>
+            <button type="submit" class="btn btn-primary">Execute Transfer</button>
+          </form>
+
+          <!-- Check Balance -->
+          <div id="balance-panel" class="user-panel hidden">
+            <h3 class="form-title">Account Balance Summary</h3>
+            <p class="form-subtitle">Current verified standing for your account.</p>
+            <div class="stats-grid" style="margin-bottom: 0;">
+              <div class="stat-card">
+                <div class="stat-label">Account Number</div>
+                <div id="bal-card-acc" class="stat-value tabular"></div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Account Holder</div>
+                <div id="bal-card-name" class="stat-value" style="font-size: 1.15rem;"></div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Current Balance</div>
+                <div id="bal-card-amount" class="stat-value tabular"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mini Statement -->
+          <div id="statement-panel" class="user-panel hidden">
+            <h3 class="form-title">Mini Statement</h3>
+            <p class="form-subtitle">Last 10 ledger entries (most recent first).</p>
+            <ul id="mini-statement-list" class="tx-list"></ul>
+          </div>
+
+          <!-- Change PIN -->
+          <form id="changepin-form" class="user-panel hidden">
+            <h3 class="form-title">Change PIN</h3>
+            <p class="form-subtitle">Verify your existing PIN and set a new 4-digit PIN.</p>
+            <div class="form-group">
+              <label for="old-pin">Current PIN</label>
+              <input id="old-pin" type="password" inputmode="numeric" maxlength="4" placeholder="Enter current PIN" required />
+            </div>
+            <div class="form-group">
+              <label for="new-pin">New 4-Digit PIN</label>
+              <input id="new-pin" type="password" inputmode="numeric" maxlength="4" placeholder="Enter new 4-digit PIN" required />
+            </div>
+            <button type="submit" class="btn btn-primary">Update PIN</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN DASHBOARD -->
+    <section id="admin-dashboard" class="hidden">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total Money in Bank</div>
+          <div id="admin-total-money" class="stat-value tabular">Rs. 0.00</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Customers</div>
+          <div id="admin-total-customers" class="stat-value tabular">0</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <h3 class="form-title">Search Account</h3>
+        <p class="form-subtitle">Locate a customer account by Account Number.</p>
+        <form id="admin-search-form" class="search-row">
+          <input id="admin-search-input" type="text" placeholder="Enter account number" autocomplete="off" />
+          <button type="submit" class="btn btn-primary">Search</button>
+          <button type="button" id="admin-search-clear" class="btn btn-secondary">Clear</button>
+        </form>
+        <div id="admin-search-result" class="search-result-box hidden"></div>
+      </div>
+
+      <div class="card">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem;">
+          <div>
+            <h3 class="form-title">Customer Accounts Directory</h3>
+            <p class="form-subtitle" style="margin-bottom: 0;">All registered customer accounts and current balances.</p>
+          </div>
+          <button type="button" id="admin-logout-btn" class="btn btn-secondary btn-sm">Logout Admin</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Account No</th>
+                <th>Name</th>
+                <th>Balance</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="admin-accounts-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+    <div class="modal-card">
+      <h3 id="confirm-modal-title">Confirm Account Deletion</h3>
+      <p id="confirm-modal-message"></p>
+      <div class="modal-actions">
+        <button type="button" id="confirm-cancel-btn" class="btn btn-secondary">Cancel</button>
+        <button type="button" id="confirm-delete-btn" class="btn btn-danger">Delete Account</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    &copy; Meridian Commercial Bank &bull; Personal &amp; Commercial Banking Portal
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_ACCOUNTS_KEY = "bms_accounts";
+      const STORAGE_NEXT_ACC_KEY = "bms_nextAcc";
+      const STORAGE_ADMIN_KEY = "bms_admin";
+      const STORAGE_SESSION_KEY = "bms_session";
+
+      let accounts = {};
+      let nextAcc = 1001;
+      let adminCreds = null; // { username: string, password: string } | null
+      let session = null; // { role: 'user' | 'admin', accNo?: string, panel?: string }
+      let pendingDeleteAccNo = null;
+
+      // DOM Elements
+      const authScreen = document.getElementById("auth-screen");
+      const userDashboard = document.getElementById("user-dashboard");
+      const adminDashboard = document.getElementById("admin-dashboard");
+      const topbarActions = document.getElementById("topbar-actions");
+      const sessionBadge = document.getElementById("session-badge");
+      const topbarLogoutBtn = document.getElementById("topbar-logout-btn");
+
+      const globalAlert = document.getElementById("global-alert");
+      const globalAlertText = document.getElementById("global-alert-text");
+      const globalAlertClose = document.getElementById("global-alert-close");
+
+      const authTabBtns = document.querySelectorAll("[data-auth-tab]");
+      const userLoginForm = document.getElementById("user-login-form");
+      const adminLoginPanel = document.getElementById("admin-login-panel");
+      const adminInitForm = document.getElementById("admin-init-form");
+      const adminLoginForm = document.getElementById("admin-login-form");
+      const registerForm = document.getElementById("register-form");
+
+      const userNavBtns = document.querySelectorAll("[data-user-panel]");
+      const userPanels = {
+        deposit: document.getElementById("deposit-form"),
+        withdraw: document.getElementById("withdraw-form"),
+        transfer: document.getElementById("transfer-form"),
+        balance: document.getElementById("balance-panel"),
+        statement: document.getElementById("statement-panel"),
+        changepin: document.getElementById("changepin-form")
+      };
+
+      const confirmModal = document.getElementById("confirm-modal");
+      const confirmModalMsg = document.getElementById("confirm-modal-message");
+      const confirmCancelBtn = document.getElementById("confirm-cancel-btn");
+      const confirmDeleteBtn = document.getElementById("confirm-delete-btn");
+
+      // --- Helpers & Storage ---
+      function roundCurrency(val) {
+        return Math.round(val * 100) / 100;
+      }
+
+      function formatRs(val) {
+        const num = Number(val) || 0;
+        return "Rs. " + num.toLocaleString("en-IN", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+      }
+
+      function isValidPin(pin) {
+        return /^\d{4}$/.test(pin);
+      }
+
+      function save() {
+        try {
+          localStorage.setItem(STORAGE_ACCOUNTS_KEY, JSON.stringify(accounts));
+          localStorage.setItem(STORAGE_NEXT_ACC_KEY, String(nextAcc));
+        } catch (err) {
+          showAlert("Unable to persist account records.", "error");
+        }
+      }
+
+      function saveAdmin(creds) {
+        try {
+          localStorage.setItem(STORAGE_ADMIN_KEY, JSON.stringify(creds));
+          adminCreds = creds;
+        } catch (err) {
+          showAlert("Unable to persist administrator configuration.", "error");
+        }
+      }
+
+      function saveSession() {
+        try {
+          if (session) {
+            localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify(session));
+          } else {
+            localStorage.removeItem(STORAGE_SESSION_KEY);
+          }
+        } catch (err) {
+          // Ignore storage quota errors for session
+        }
+      }
+
+      function load() {
+        try {
+          const rawAccounts = localStorage.getItem(STORAGE_ACCOUNTS_KEY);
+          const rawNextAcc = localStorage.getItem(STORAGE_NEXT_ACC_KEY);
+          const rawAdmin = localStorage.getItem(STORAGE_ADMIN_KEY);
+          const rawSession = localStorage.getItem(STORAGE_SESSION_KEY);
+
+          if (rawAccounts) {
+            const parsed = JSON.parse(rawAccounts);
+            if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+              accounts = parsed;
+            }
+          }
+
+          let maxNo = 1000;
+          Object.keys(accounts).forEach((k) => {
+            const n = parseInt(k, 10);
+            if (!isNaN(n) && n > maxNo) {
+              maxNo = n;
+            }
+          });
+
+          const parsedNext = parseInt(rawNextAcc, 10);
+          nextAcc = Math.max(1001, maxNo + 1, isNaN(parsedNext) ? 1001 : parsedNext);
+
+          if (rawAdmin) {
+            const parsedAdmin = JSON.parse(rawAdmin);
+            if (parsedAdmin && typeof parsedAdmin.username === "string" && typeof parsedAdmin.password === "string") {
+              adminCreds = parsedAdmin;
+            }
+          }
+
+          if (rawSession) {
+            const parsedSession = JSON.parse(rawSession);
+            if (parsedSession && parsedSession.role === "admin" && adminCreds) {
+              session = { role: "admin" };
+            } else if (parsedSession && parsedSession.role === "user" && parsedSession.accNo && accounts[parsedSession.accNo]) {
+              session = {
+                role: "user",
+                accNo: parsedSession.accNo,
+                panel: userPanels[parsedSession.panel] ? parsedSession.panel : "deposit"
+              };
+            }
+          }
+        } catch (err) {
+          accounts = {};
+          nextAcc = 1001;
+          adminCreds = null;
+          session = null;
+        }
+      }
+
+      // --- Alerts ---
+      function showAlert(message, type) {
+        globalAlertText.textContent = message;
+        globalAlert.className = "alert " + (type === "success" ? "alert-success" : "alert-error");
+      }
+
+      function clearAlert() {
+        globalAlert.className = "alert hidden";
+        globalAlertText.textContent = "";
+      }
+
+      globalAlertClose.addEventListener("click", clearAlert);
+
+      // --- Navigation & Views ---
+      function renderAdminAuthMode() {
+        const hasAdmin = Boolean(adminCreds && adminCreds.username && adminCreds.password);
+        adminInitForm.classList.toggle("hidden", hasAdmin);
+        adminLoginForm.classList.toggle("hidden", !hasAdmin);
+      }
+
+      function switchAuthTab(tabName) {
+        clearAlert();
+        authTabBtns.forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.authTab === tabName);
+        });
+        userLoginForm.classList.toggle("hidden", tabName !== "user-login");
+        adminLoginPanel.classList.toggle("hidden", tabName !== "admin-login");
+        registerForm.classList.toggle("hidden", tabName !== "register");
+        if (tabName === "admin-login") {
+          renderAdminAuthMode();
+        }
+      }
+
+      authTabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => switchAuthTab(btn.dataset.authTab));
+      });
+
+      function switchUserPanel(panelName) {
+        if (!userPanels[panelName]) panelName = "deposit";
+        if (session && session.role === "user") {
+          session.panel = panelName;
+          saveSession();
+        }
+        userNavBtns.forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.userPanel === panelName);
+        });
+        Object.keys(userPanels).forEach((key) => {
+          userPanels[key].classList.toggle("hidden", key !== panelName);
+        });
+        if (panelName === "balance" || panelName === "statement") {
+          renderUserDashboard();
+        }
+      }
+
+      userNavBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          clearAlert();
+          switchUserPanel(btn.dataset.userPanel);
+        });
+      });
+
+      function renderView() {
+        if (!session) {
+          authScreen.classList.remove("hidden");
+          userDashboard.classList.add("hidden");
+          adminDashboard.classList.add("hidden");
+          topbarActions.classList.add("hidden");
+          renderAdminAuthMode();
+          return;
+        }
+
+        authScreen.classList.add("hidden");
+        topbarActions.classList.remove("hidden");
+
+        if (session.role === "user") {
+          const acc = accounts[session.accNo];
+          if (!acc) {
+            logout();
+            return;
+          }
+          userDashboard.classList.remove("hidden");
+          adminDashboard.classList.add("hidden");
+          sessionBadge.textContent = acc.name + " (A/C " + acc.accNo + ")";
+          switchUserPanel(session.panel || "deposit");
+          renderUserDashboard();
+        } else if (session.role === "admin") {
+          if (!adminCreds) {
+            logout();
+            return;
+          }
+          userDashboard.classList.add("hidden");
+          adminDashboard.classList.remove("hidden");
+          sessionBadge.textContent = "Administrator: " + adminCreds.username;
+          renderAdminDashboard();
+        }
+      }
+
+      function logout() {
+        session = null;
+        saveSession();
+        pendingDeleteAccNo = null;
+        confirmModal.classList.add("hidden");
+        clearAlert();
+        showAlert("You have been signed out.", "success");
+        switchAuthTab("user-login");
+        renderView();
+      }
+
+      topbarLogoutBtn.addEventListener("click", logout);
+      document.getElementById("user-menu-logout").addEventListener("click", logout);
+      document.getElementById("admin-logout-btn").addEventListener("click", logout);
+
+      // --- Auth Handlers ---
+      userLoginForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        clearAlert();
+        const accNo = document.getElementById("login-acc-no").value.trim();
+        const pin = document.getElementById("login-pin").value.trim();
+
+        const acc = accounts[accNo];
+        if (!acc || acc.pin !== pin) {
+          showAlert("Invalid Account Number or PIN.", "error");
+          return;
+        }
+
+        session = { role: "user", accNo: acc.accNo, panel: "deposit" };
+        saveSession();
+        userLoginForm.reset();
+        switchUserPanel("deposit");
+        renderView();
+        showAlert("Welcome back, " + acc.name + ".", "success");
+      });
+
+      adminInitForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        clearAlert();
+
+        if (adminCreds) {
+          renderAdminAuthMode();
+          showAlert("Administrator account is already configured. Please sign in.", "error");
+          return;
+        }
+
+        const username = document.getElementById("admin-init-username").value.trim();
+        const password = document.getElementById("admin-init-password").value;
+        const confirm = document.getElementById("admin-init-confirm").value;
+
+        if (!username) {
+          showAlert("Please enter an administrator username.", "error");
+          return;
+        }
+        if (!password) {
+          showAlert("Please enter an administrator password.", "error");
+          return;
+        }
+        if (password !== confirm) {
+          showAlert("Passwords do not match.", "error");
+          return;
+        }
+
+        saveAdmin({ username: username, password: password });
+        adminInitForm.reset();
+        session = { role: "admin" };
+        saveSession();
+        document.getElementById("admin-search-input").value = "";
+        document.getElementById("admin-search-result").classList.add("hidden");
+        renderView();
+        showAlert("Administrator account initialized and signed in.", "success");
+      });
+
+      adminLoginForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        clearAlert();
+
+        if (!adminCreds) {
+          renderAdminAuthMode();
+          showAlert("Please initialize the administrator account first.", "error");
+          return;
+        }
+
+        const username = document.getElementById("admin-username").value.trim();
+        const password = document.getElementById("admin-password").value;
+
+        if (username !== adminCreds.username || password !== adminCreds.password) {
+          showAlert("Invalid administrator credentials.", "error");
+          return;
+        }
+
+        session = { role: "admin" };
+        saveSession();
+        adminLoginForm.reset();
+        document.getElementById("admin-search-input").value = "";
+        document.getElementById("admin-search-result").classList.add("hidden");
+        renderView();
+        showAlert("Administrator signed in.", "success");
+      });
+
+      registerForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        clearAlert();
+
+        const name = document.getElementById("reg-name").value.trim();
+        const pin = document.getElementById("reg-pin").value.trim();
+        const deposit = parseFloat(document.getElementById("reg-deposit").value);
+
+        if (!name) {
+          showAlert("Please enter your full name.", "error");
+          return;
+        }
+        if (!isValidPin(pin)) {
+          showAlert("PIN must be exactly 4 numeric digits.", "error");
+          return;
+        }
+        if (isNaN(deposit) || deposit < 500) {
+          showAlert("Minimum initial deposit is Rs. 500.00.", "error");
+          return;
+        }
+
+        const accNo = String(nextAcc++);
+        const initialBal = roundCurrency(deposit);
+        accounts[accNo] = {
+          accNo: accNo,
+          name: name,
+          pin: pin,
+          balance: initialBal,
+          history: ["Account opened: " + formatRs(initialBal)]
+        };
+        save();
+
+        registerForm.reset();
+        switchAuthTab("user-login");
+        document.getElementById("login-acc-no").value = accNo;
+        showAlert("Account opened successfully. Your Account Number is " + accNo + ".", "success");
+      });
+
+      // --- User Dashboard Rendering & Operations ---
+      function renderUserDashboard() {
+        if (!session || session.role !== "user") return;
+        const acc = accounts[session.accNo];
+        if (!acc) return;
+
+        document.getElementById("user-welcome-name").textContent = "Welcome, " + acc.name;
+        document.getElementById("user-welcome-acc").textContent = acc.accNo;
+        document.getElementById("user-welcome-balance").textContent = formatRs(acc.balance);
+
+        document.getElementById("bal-card-acc").textContent = acc.accNo;
+        document.getElementById("bal-card-name").textContent = acc.name;
+        document.getElementById("bal-card-amount").textContent = formatRs(acc.balance);
+
+        const listEl = document.getElementById("mini-statement-list");
+        listEl.textContent = "";
+        const history = Array.isArray(acc.history) ? acc.history : [];
+        const recent = history.slice(-10).reverse();
+
+        if (recent.length === 0) {
+          const emptyLi = document.createElement("li");
+          emptyLi.className = "empty-state";
+          emptyLi.textContent = "No transactions recorded yet.";
+          listEl.appendChild(emptyLi);
+        } else {
+          const frag = document.createDocumentFragment();
+          recent.forEach((entry, idx) => {
+            const li = document.createElement("li");
+            li.className = "tx-item";
+
+            const textSpan = document.createElement("span");
+            textSpan.textContent = entry;
+
+            const badgeSpan = document.createElement("span");
+            badgeSpan.className = "tx-index tabular";
+            badgeSpan.textContent = "#" + (idx + 1);
+
+            li.appendChild(textSpan);
+            li.appendChild(badgeSpan);
+            frag.appendChild(li);
+          });
+          listEl.appendChild(frag);
+        }
+      }
+
+      userPanels.deposit.addEventListener("submit", (e) => {
+        e.preventDefault();
+        clearAlert();
+        const acc = accounts[session.accNo];
+        const amt = parseFloat(document.getElementById("deposit-amount").value);
+
+        if (isNaN(amt) || amt <= 0) {
+          showAlert("Please enter a valid deposit amount greater than 0.", "error");
+          return;
+        }
+
+        const cleanAmt = roundCurrency(amt);
+        acc.balance = roundCurrency(acc.balance + cleanAmt);
+        acc.history.push("Deposit: " + formatRs(cleanAmt));
+        save();
+
+        userPanels.deposit.reset();
+        renderUserDashboard();
+        showAlert("Deposited " + formatRs(cleanAmt) + ". Updated balance: " + formatRs(acc.balance) + ".", "success");
+      });
+
+      userPanels.withdraw.addEventListener("submit", (e) => {
+        e.preventDefault();
+        clearAlert();
+        const acc = accounts[session.accNo];
+        const amt = parseFloat(document.getElementById("withdraw-amount").value);
+
+        if (isNaN(amt) || amt <= 0) {
+          showAlert("Please enter a valid withdrawal amount greater than 0.", "error");
+          return;
+        }
+
+        const cleanAmt = roundCurrency(amt);
+        if (cleanAmt > acc.balance) {
+          showAlert("Insufficient balance. Available: " + formatRs(acc.balance) + ".", "error");
+          return;
+        }
+
+        acc.balance = roundCurrency(acc.balance - cleanAmt);
+        acc.history.push("Withdraw: " + formatRs(cleanAmt));
+        save();
+
+        userPanels.withdraw.reset();
+        renderUserDashboard();
+        showAlert("Withdrawn " + formatRs(cleanAmt) + ". Updated balance: " + formatRs(acc.balance) + ".", "success");
+      });
+
+      userPanels.transfer.addEventListener("submit", (e) => {
+        e.preventDefault();
+        clearAlert();
+        const acc = accounts[session.accNo];
+        const toNo = document.getElementById("transfer-to").value.trim();
+        const amt = parseFloat(document.getElementById("transfer-amount").value);
+
+        if (!toNo) {
+          showAlert("Please enter a recipient Account Number.", "error");
+          return;
+        }
+        if (toNo === acc.accNo) {
+          showAlert("Cannot transfer funds to your own account.", "error");
+          return;
+        }
+
+        const recipient = accounts[toNo];
+        if (!recipient) {
+          showAlert("Recipient Account Number " + toNo + " not found.", "error");
+          return;
+        }
+
+        if (isNaN(amt) || amt <= 0) {
+          showAlert("Please enter a valid transfer amount greater than 0.", "error");
+          return;
+        }
+
+        const cleanAmt = roundCurrency(amt);
+        if (cleanAmt > acc.balance) {
+          showAlert("Insufficient balance. Available: " + formatRs(acc.balance) + ".", "error");
+          return;
+        }
+
+        acc.balance = roundCurrency(acc.balance - cleanAmt);
+        recipient.balance = roundCurrency(recipient.balance + cleanAmt);
+        acc.history.push("Sent " + formatRs(cleanAmt) + " to A/C " + toNo);
+        recipient.history.push("Received " + formatRs(cleanAmt) + " from A/C " + acc.accNo);
+        save();
+
+        userPanels.transfer.reset();
+        renderUserDashboard();
+        showAlert("Transferred " + formatRs(cleanAmt) + " to " + recipient.name + " (A/C " + toNo + ").", "success");
+      });
+
+      userPanels.changepin.addEventListener("submit", (e) => {
+        e.preventDefault();
+        clearAlert();
+        const acc = accounts[session.accNo];
+        const oldPin = document.getElementById("old-pin").value.trim();
+        const newPin = document.getElementById("new-pin").value.trim();
+
+        if (oldPin !== acc.pin) {
+          showAlert("Current PIN is incorrect.", "error");
+          return;
+        }
+        if (!isValidPin(newPin)) {
+          showAlert("New PIN must be exactly 4 numeric digits.", "error");
+          return;
+        }
+
+        acc.pin = newPin;
+        save();
+        userPanels.changepin.reset();
+        showAlert("Your PIN has been updated.", "success");
+      });
+
+      // --- Admin Dashboard Rendering & Operations ---
+      function renderAdminDashboard() {
+        if (!session || session.role !== "admin") return;
+
+        const accList = Object.values(accounts).sort((a, b) => Number(a.accNo) - Number(b.accNo));
+        let totalMoney = 0;
+        accList.forEach((a) => {
+          totalMoney = roundCurrency(totalMoney + (Number(a.balance) || 0));
+        });
+
+        document.getElementById("admin-total-money").textContent = formatRs(totalMoney);
+        document.getElementById("admin-total-customers").textContent = String(accList.length);
+
+        const tbody = document.getElementById("admin-accounts-tbody");
+        tbody.textContent = "";
+
+        if (accList.length === 0) {
+          const tr = document.createElement("tr");
+          const td = document.createElement("td");
+          td.colSpan = 4;
+          td.className = "empty-state";
+          td.textContent = "No customer accounts registered.";
+          tr.appendChild(td);
+          tbody.appendChild(tr);
+          return;
+        }
+
+        const frag = document.createDocumentFragment();
+        accList.forEach((acc) => {
+          const tr = document.createElement("tr");
+
+          const tdNo = document.createElement("td");
+          tdNo.className = "tabular";
+          tdNo.textContent = acc.accNo;
+
+          const tdName = document.createElement("td");
+          tdName.textContent = acc.name;
+
+          const tdBal = document.createElement("td");
+          tdBal.className = "tabular";
+          tdBal.textContent = formatRs(acc.balance);
+
+          const tdAction = document.createElement("td");
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn btn-danger btn-sm";
+          delBtn.textContent = "Delete";
+          delBtn.addEventListener("click", () => openDeleteModal(acc.accNo));
+          tdAction.appendChild(delBtn);
+
+          tr.appendChild(tdNo);
+          tr.appendChild(tdName);
+          tr.appendChild(tdBal);
+          tr.appendChild(tdAction);
+          frag.appendChild(tr);
+        });
+        tbody.appendChild(frag);
+      }
+
+      document.getElementById("admin-search-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        clearAlert();
+        const query = document.getElementById("admin-search-input").value.trim();
+        const resultBox = document.getElementById("admin-search-result");
+        resultBox.textContent = "";
+
+        if (!query) {
+          resultBox.classList.add("hidden");
+          showAlert("Please enter an Account Number to search.", "error");
+          return;
+        }
+
+        resultBox.classList.remove("hidden");
+        const acc = accounts[query];
+
+        if (!acc) {
+          const msg = document.createElement("p");
+          msg.textContent = "No account found with Account Number: " + query;
+          resultBox.appendChild(msg);
+          return;
+        }
+
+        const title = document.createElement("strong");
+        title.className = "tabular";
+        title.textContent = "Account Found: " + acc.accNo;
+
+        const details = document.createElement("p");
+        details.className = "tabular";
+        details.style.marginTop = "0.35rem";
+        details.textContent = "Name: " + acc.name + " | Balance: " + formatRs(acc.balance);
+
+        const actions = document.createElement("div");
+        actions.style.marginTop = "0.75rem";
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn btn-danger btn-sm";
+        delBtn.textContent = "Delete Account";
+        delBtn.addEventListener("click", () => openDeleteModal(acc.accNo));
+        actions.appendChild(delBtn);
+
+        resultBox.appendChild(title);
+        resultBox.appendChild(details);
+        resultBox.appendChild(actions);
+      });
+
+      document.getElementById("admin-search-clear").addEventListener("click", () => {
+        document.getElementById("admin-search-input").value = "";
+        const resultBox = document.getElementById("admin-search-result");
+        resultBox.classList.add("hidden");
+        resultBox.textContent = "";
+      });
+
+      function openDeleteModal(accNo) {
+        const acc = accounts[accNo];
+        if (!acc) return;
+        pendingDeleteAccNo = accNo;
+        confirmModalMsg.textContent =
+          "Are you sure you want to close and delete account #" + acc.accNo + " (" + acc.name + ") with balance " + formatRs(acc.balance) + "? This action cannot be undone.";
+        confirmModal.classList.remove("hidden");
+      }
+
+      confirmCancelBtn.addEventListener("click", () => {
+        pendingDeleteAccNo = null;
+        confirmModal.classList.add("hidden");
+      });
+
+      confirmDeleteBtn.addEventListener("click", () => {
+        if (!pendingDeleteAccNo) return;
+        const deleted = accounts[pendingDeleteAccNo];
+        if (deleted) {
+          delete accounts[pendingDeleteAccNo];
+          save();
+          showAlert("Account #" + deleted.accNo + " (" + deleted.name + ") deleted.", "success");
+        }
+        pendingDeleteAccNo = null;
+        confirmModal.classList.add("hidden");
+
+        const searchInput = document.getElementById("admin-search-input").value.trim();
+        const resultBox = document.getElementById("admin-search-result");
+        if (!resultBox.classList.contains("hidden") && searchInput === (deleted && deleted.accNo)) {
+          resultBox.classList.add("hidden");
+          resultBox.textContent = "";
+        }
+
+        renderAdminDashboard();
+      });
+
+      // Initialize
+      load();
+      renderView();
+    })();
+  </script>
+</body>
+</html>
